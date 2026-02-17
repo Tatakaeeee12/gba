@@ -1,0 +1,308 @@
+:root {
+    --bg-color: #1a1a1a;
+    --gba-purple: #4a148c;
+    --gba-purple-light: #7c43bd;
+    --screen-border: #222;
+    --screen-bg: #000;
+    --btn-grey: #5c5c5c;
+    --btn-active: #9e9e9e;
+    --accent: #00e5ff;
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+button {
+    touch-action: none;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    background-color: var(--bg-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+header {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #00000050;
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+}
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.file-btn {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.1s;
+}
+
+.file-btn.primary {
+    background: var(--gba-purple);
+    color: white;
+    border: 1px solid var(--gba-purple-light);
+}
+
+.file-btn.secondary {
+    background: #333;
+    color: #ccc;
+    border: 1px solid #444;
+}
+
+.file-btn:active {
+    transform: scale(0.95);
+}
+
+.screen-container {
+    flex: 1;
+    background: var(--screen-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-bottom: 4px solid var(--gba-purple-light);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    max-height: 50vh;
+}
+
+#overlay-message {
+    position: absolute;
+    color: #666;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+/* Controls */
+.controls {
+    height: 45vh;
+    background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    padding: 20px;
+}
+
+/* DPAD */
+.dpad {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    align-self: center;
+    justify-self: center;
+}
+
+.d-btn {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background: #333;
+    border: none;
+    color: #555;
+    font-size: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #000;
+    border-radius: 4px;
+}
+
+.d-btn:active,
+.d-btn.pressed {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #000;
+    background: var(--gba-purple);
+    color: white;
+}
+
+.d-btn.up {
+    top: 0;
+    left: 47.5px;
+}
+
+.d-btn.down {
+    bottom: 0;
+    left: 47.5px;
+}
+
+.d-btn.left {
+    top: 47.5px;
+    left: 0;
+}
+
+.d-btn.right {
+    top: 47.5px;
+    right: 0;
+}
+
+.dpad-center {
+    position: absolute;
+    top: 47.5px;
+    left: 47.5px;
+    width: 45px;
+    height: 45px;
+    background: #333;
+}
+
+/* Action Buttons */
+.action-btns {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    align-self: center;
+    justify-self: center;
+    transform: rotate(-15deg);
+}
+
+.round-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: none;
+    background: #888;
+    color: white;
+    /* Letras blancas para contraste */
+    font-size: 1.2rem;
+    font-weight: bold;
+    position: absolute;
+    box-shadow: 0 4px 0 #444;
+}
+
+.round-btn:active,
+.round-btn.pressed {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #444;
+}
+
+.a-btn {
+    right: 0;
+    top: 10px;
+    background: #3e2723;
+    /* Dark red/brown */
+    background: rgba(255, 50, 50, 0.8);
+}
+
+.b-btn {
+    left: 0;
+    top: 50px;
+    background: #3e2723;
+    background: rgba(255, 50, 50, 0.8);
+}
+
+/* Middle Buttons */
+.middle-btns {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding-top: 10px;
+}
+
+.pill-btn-group {
+    display: flex;
+    gap: 15px;
+}
+
+.pill-btn {
+    width: 60px;
+    height: 20px;
+    background: #444;
+    border: none;
+    border-radius: 10px;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 0 #000;
+    transform: rotate(-10deg);
+}
+
+.pill-btn:active,
+.pill-btn.pressed {
+    transform: rotate(-10deg) translateY(2px);
+    box-shadow: 0 0 0 #000;
+    background: var(--accent);
+    color: #000;
+}
+
+/* Shoulder buttons */
+.shoulder-btn {
+    position: fixed;
+    top: 60px;
+    /* Debajo del header */
+    width: 80px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 10px;
+    z-index: 20;
+}
+
+.shoulder-btn:active,
+.shoulder-btn.pressed {
+    background: var(--gba-purple);
+}
+
+.l-btn {
+    left: 10px;
+}
+
+.r-btn {
+    right: 10px;
+}
+
+/* Responsive adjustments */
+@media (min-width: 600px) {
+    .controls {
+        height: 300px;
+    }
+
+    .shoulder-btn {
+        position: absolute;
+        top: -20px;
+    }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<title>GBA Web Emu</title>
+	<link rel="stylesheet" href="app.css">
+	<link rel="manifest" href="manifest.json">
+	<link rel="icon" type="image/svg+xml" href="icon.svg">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="theme-color" content="#4a148c">
+
+	<!-- GBA.js Core Scripts -->
+	<script src="js/util.js"></script>
+	<script src="js/core.js"></script>
+	<script src="js/arm.js"></script>
+	<script src="js/thumb.js"></script>
+	<script src="js/mmu.js"></script>
+	<script src="js/io.js"></script>
+	<script src="js/audio.js"></script>
+	<script src="js/video.js"></script>
+	<script src="js/video/proxy.js"></script>
+	<script src="js/video/software.js"></script>
+	<script src="js/irq.js"></script>
+	<script src="js/keypad.js"></script>
+	<script src="js/sio.js"></script>
+	<script src="js/savedata.js"></script>
+	<script src="js/gpio.js"></script>
+	<script src="js/gba.js"></script>
+	<script src="resources/xhr.js"></script>
+</head>
+
+<body>
+	<div id="app">
+		<header>
+			<h1>GBA Web</h1>
+			<div class="header-controls">
+				<label for="bios-input" class="file-btn secondary">📥 BIOS</label>
+				<input type="file" id="bios-input" accept=".bin" style="display:none">
+
+				<label for="rom-input" class="file-btn primary">🎮 ROM</label>
+				<input type="file" id="rom-input" accept=".gba" style="display:none">
+			</div>
+		</header>
+
+		<div class="screen-container">
+			<canvas id="screen" width="240" height="160"></canvas>
+			<div id="overlay-message">Carga una BIOS y un ROM para jugar</div>
+		</div>
+
+		<div class="controls">
+			<div class="dpad">
+				<button class="d-btn up" data-key="UP">▲</button>
+				<button class="d-btn left" data-key="LEFT">◀</button>
+				<button class="d-btn right" data-key="RIGHT">▶</button>
+				<button class="d-btn down" data-key="DOWN">▼</button>
+				<div class="dpad-center"></div>
+			</div>
+
+			<div class="middle-btns">
+				<div class="pill-btn-group">
+					<button class="pill-btn" data-key="SELECT">SELECT</button>
+					<button class="pill-btn" data-key="START">START</button>
+				</div>
+				<div class="menu-btn-group">
+					<button class="pill-btn secondary" id="reset-btn">RESET</button>
+				</div>
+			</div>
+
+			<div class="action-btns">
+				<button class="round-btn b-btn" data-key="B">B</button>
+				<button class="round-btn a-btn" data-key="A">A</button>
+			</div>
+
+			<button class="shoulder-btn l-btn" data-key="L">L</button>
+			<button class="shoulder-btn r-btn" data-key="R">R</button>
+		</div>
+	</div>
+
+	<script src="app.js"></script>
+</body>
+
+</html>
